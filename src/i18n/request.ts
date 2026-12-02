@@ -12,6 +12,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     de: 'de-CH',
     fr: 'fr-CH',
     it: 'it-CH',
+    es: 'es',
   }[locale];
 
   return {

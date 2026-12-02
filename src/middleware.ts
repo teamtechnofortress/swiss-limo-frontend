@@ -19,11 +19,11 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (pathname === '/' || /^\/(en|de|fr|it)(?:\/.*)?$/.test(pathname)) {
+  if (pathname === '/' || /^\/(en|de|fr|it|es)(?:\/.*)?$/.test(pathname)) {
     return intlMiddleware(request);
   }
 }
 
 export const config = {
-  matcher: ['/', '/(en|de|fr|it|de-CH|fr-CH|it-CH)/:path*'],
+  matcher: ['/', '/(en|de|fr|it|es|de-CH|fr-CH|it-CH)/:path*'],
 };

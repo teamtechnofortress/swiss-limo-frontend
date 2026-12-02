@@ -26,6 +26,7 @@ const LANGUAGES = [
   { locale: 'de', label: 'Deutsch (Schweiz)' },
   { locale: 'fr', label: 'Français (Suisse)' },
   { locale: 'it', label: 'Italiano (Svizzera)' },
+  { locale: 'es', label: 'Español' },
 ] as const;
 
 const bookButtonClass =
@@ -68,7 +69,9 @@ function localizedHref(path: string, locale: string) {
 }
 
 function LanguageFlag({ locale, className = '' }: { locale: (typeof routing.locales)[number]; className?: string }) {
-  const flag = locale === 'fr'
+  const flag = locale === 'es'
+    ? <><rect width="32" height="32" fill="#aa151b" /><rect y="8" width="32" height="16" fill="#f1bf00" /></>
+    : locale === 'fr'
     ? <><rect width="10.67" height="32" fill="#1f4fa3" /><rect x="10.67" width="10.66" height="32" fill="#fff" /><rect x="21.33" width="10.67" height="32" fill="#e3353e" /></>
     : locale === 'it'
       ? <><rect width="10.67" height="32" fill="#16834a" /><rect x="10.67" width="10.66" height="32" fill="#fff" /><rect x="21.33" width="10.67" height="32" fill="#df3c45" /></>

@@ -9,13 +9,15 @@ import { layoutCopy as deCHLayoutCopy } from '@/messages/de-CH/layout';
 import { layoutCopy as enLayoutCopy } from '@/messages/en/layout';
 import { layoutCopy as frCHLayoutCopy } from '@/messages/fr-CH/layout';
 import { layoutCopy as itCHLayoutCopy } from '@/messages/it-CH/layout';
+import { layoutCopy as esLayoutCopy } from '@/messages/es/layout';
 import { fallbackPublicConfig, getPublicConfig } from '@/lib/public-config';
 
-const layoutCopies: Record<'en' | 'de' | 'fr' | 'it', LayoutCopy> = {
+const layoutCopies: Record<'en' | 'de' | 'fr' | 'it' | 'es', LayoutCopy> = {
   en: enLayoutCopy,
   de: deCHLayoutCopy,
   fr: frCHLayoutCopy,
   it: itCHLayoutCopy,
+  es: esLayoutCopy,
 };
 
 const serif = Cormorant_Garamond({
