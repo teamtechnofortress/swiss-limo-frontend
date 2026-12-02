@@ -22,6 +22,7 @@ const homeContent: HomeContent = {
     ],
     transferTab: 'Trova il tuo transfer',
     dayTripTab: 'Escursione / Tour',
+    hourlyHireTab: 'Autista a ore',
     formDescription: 'Inserisci luogo di prelievo, destinazione, data, ora e numero di passeggeri per vedere veicoli disponibili e prezzi fissi.',
     pickupLabel: 'Luogo di prelievo',
     pickupPlaceholder: 'Aeroporto di Zurigo (ZRH)',

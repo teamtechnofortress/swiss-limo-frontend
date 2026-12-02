@@ -8,6 +8,7 @@ import contactContent from './contact';
 import tripDetailContent from './trip-detail';
 import tripBookingContent from './trip-booking';
 import priceEstimateContent from './price-estimate';
+import hourlyChauffeurContent from './hourly-chauffeur';
 import { layoutCopy } from './layout';
 
 export default {
@@ -21,5 +22,6 @@ export default {
   TripDetail: tripDetailContent,
   TripBooking: tripBookingContent,
   PriceEstimate: priceEstimateContent,
+  HourlyChauffeur: hourlyChauffeurContent,
   Layout: layoutCopy,
 };

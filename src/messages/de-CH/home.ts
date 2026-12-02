@@ -22,6 +22,7 @@ const homeContent: HomeContent = {
     ],
     transferTab: 'Transfer finden',
     dayTripTab: 'Tagesausflug / Tour',
+    hourlyHireTab: 'Chauffeur pro Stunde',
     formDescription: 'Geben Sie Abholort, Ziel, Datum, Zeit und Personenzahl ein, um verfügbare Fahrzeuge und Fixpreise zu sehen.',
     pickupLabel: 'Abholort',
     pickupPlaceholder: 'Flughafen Zürich (ZRH)',

@@ -22,6 +22,7 @@ export type HomeContent = {
     trustBadges: { title: string; subtitle: string }[];
     transferTab: string;
     dayTripTab: string;
+    hourlyHireTab: string;
     formDescription: string;
     pickupLabel: string;
     pickupPlaceholder: string;

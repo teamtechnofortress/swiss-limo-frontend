@@ -22,6 +22,7 @@ const homeContent: HomeContent = {
     ],
     transferTab: 'Trouver votre transfert',
     dayTripTab: 'Excursion / Circuit',
+    hourlyHireTab: 'Chauffeur à l’heure',
     formDescription: 'Indiquez votre lieu de prise en charge, destination, date, heure et nombre de passagers pour voir les véhicules disponibles et les prix fixes.',
     pickupLabel: 'Lieu de prise en charge',
     pickupPlaceholder: 'Aéroport de Zurich (ZRH)',

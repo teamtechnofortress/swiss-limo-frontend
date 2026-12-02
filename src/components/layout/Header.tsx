@@ -18,7 +18,7 @@ const NAV = [
   { href: '/contact', key: 'contact' },
 ] as const;
 
-const LOCALIZED_NAV_PATHS = new Set(['/', '/fleet', '/airport-transfers', '/trips', '/wef-2027', '/chauffeur-price-estimate', '/contact', '/book']);
+const LOCALIZED_NAV_PATHS = new Set(['/', '/fleet', '/airport-transfers', '/trips', '/wef-2027', '/chauffeur-price-estimate', '/hourly-chauffeur', '/contact', '/book']);
 const LOCALIZED_TRIP_PATH = /^\/trips\/[^/]+(?:\/book)?$/;
 const LOCALIZED_VEHICLE_PATH = /^\/fleet\/[^/]+$/;
 const LANGUAGES = [
@@ -37,6 +37,7 @@ const TRANSPARENT_HEADER_PATHS = new Set([
   '/airport-transfers',
   '/book',
   '/chauffeur-price-estimate',
+  '/hourly-chauffeur',
   '/wef-2027',
   '/trips',
 ]);

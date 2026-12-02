@@ -1,6 +1,6 @@
 'use client';
 
-import { Car, MapPin, CalendarDays, ChevronDown, Mountain, Clock, Users, ArrowRight, Star, Users2, Clock3, ShieldCheck } from 'lucide-react';
+import { Car, MapPin, CalendarDays, ChevronDown, Mountain, Clock, Users, ArrowRight, Star, Users2, Clock3, ShieldCheck, TimerReset } from 'lucide-react';
 import { ButtonLink, Container } from '@/components/ui/primitives';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -16,9 +16,11 @@ const trustBadgeIcons = [Star, Users2, Clock3, ShieldCheck];
 
 export function Hero({
   content,
+  locale,
   googleBrowserKey: initialKey = '',
 }: {
   content: HomeContent['hero'];
+  locale: string;
   googleBrowserKey?: string;
 }) {
   const router = useRouter();
@@ -145,6 +147,13 @@ export function Hero({
       >
         <Mountain size={16} />
         {content.dayTripTab}
+      </Link>
+      <Link
+        href={`/${locale}/hourly-chauffeur`}
+        className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#f1c75b]/45 bg-[#fff8e8] px-4 py-2.5 text-[11px] font-bold text-[#6f4d08] transition hover:border-[#f1c75b] hover:bg-[#f1c75b] hover:text-[#0d1b2a] sm:px-6 sm:text-xs"
+      >
+        <TimerReset size={16} />
+        {content.hourlyHireTab}
       </Link>
     </div>
 

@@ -46,7 +46,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <Hero content={content.hero} />
+      <Hero content={content.hero} locale={locale} />
       <ServicesSection content={content.services} />
       {featuredTrips.length > 0 && <TripCarousel trips={featuredTrips} content={content.trips} listingHref={`/${locale}/trips`} />}
       <FleetSection content={content.fleet} vehicleCopy={content.vehicleCard} vehicles={vehicles} />

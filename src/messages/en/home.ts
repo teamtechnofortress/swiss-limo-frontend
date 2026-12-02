@@ -22,6 +22,7 @@ const homeContent: HomeContent = {
     ],
     transferTab: 'Find your transfer',
     dayTripTab: 'Day Trip / Tour',
+    hourlyHireTab: 'Hourly Chauffeur',
     formDescription: 'Enter your pickup location, destination, date, time and passenger count to see available vehicles and fixed prices.',
     pickupLabel: 'Pickup Location',
     pickupPlaceholder: 'Zurich Airport (ZRH)',
@@ -125,4 +126,3 @@ const homeContent: HomeContent = {
 };
 
 export default homeContent;
-
