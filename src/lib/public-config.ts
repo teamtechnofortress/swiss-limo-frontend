@@ -1,5 +1,6 @@
 import { api } from './api';
 import { config } from './config';
+import { routing } from '@/i18n/routing';
 
 interface PublicConfigPayload {
   service_area?: unknown;
@@ -9,6 +10,7 @@ interface PublicConfigPayload {
   currency?: unknown;
   turnstile_enabled?: unknown;
   turnstile_site_key?: unknown;
+  languages?: unknown;
 }
 
 interface PublicConfigResponse extends PublicConfigPayload {
@@ -26,6 +28,7 @@ export interface SiteSettings {
 }
 
 export interface PublicConfig {
+  languages: (typeof routing.locales)[number][];
   serviceArea: {
     enforced: boolean;
     allowedCountries: string[];
@@ -48,6 +51,7 @@ function recordOrNull(value: unknown): Record<string, unknown> | null {
 /** Environment values keep the customer website usable while the config API is offline. */
 export function fallbackPublicConfig(): PublicConfig {
   return {
+    languages: [...routing.locales],
     site: {
       name: config.brandName,
       logoUrl: null,
@@ -76,6 +80,16 @@ export async function getPublicConfig(): Promise<PublicConfig> {
   const contact = recordOrNull(site?.contact);
   const serviceArea = recordOrNull(data.service_area);
   const countries = serviceArea?.allowed_countries;
+  const requestedLanguages = Array.isArray(data.languages)
+    ? new Set(data.languages.filter((language): language is string => typeof language === 'string'))
+    : null;
+  const languages = requestedLanguages
+    ? routing.locales.filter((locale) => requestedLanguages.has(locale))
+    : [...routing.locales];
+
+  // English is the product fallback and must always remain reachable, even if
+  // an older or malformed config response accidentally omits it.
+  if (!languages.includes(routing.defaultLocale)) languages.unshift(routing.defaultLocale);
   const validCountries = Array.isArray(countries)
     && countries.length > 0
     && countries.length <= 15
@@ -85,6 +99,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
     && (serviceArea.enforced === false || validCountries);
 
   return {
+    languages,
     serviceArea: validServiceArea
       ? {
           enforced: serviceArea!.enforced === true,

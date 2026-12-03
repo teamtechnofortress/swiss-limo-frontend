@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} className={`${serif.variable} ${sans.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <SiteChrome site={publicConfig.site} copies={layoutCopies}>
+        <SiteChrome site={publicConfig.site} copies={layoutCopies} enabledLanguages={publicConfig.languages}>
           {children}
         </SiteChrome>
       </body>

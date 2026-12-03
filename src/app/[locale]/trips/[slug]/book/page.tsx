@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: TripBookingRouteProps): Promi
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const [trip, t] = await Promise.all([
-    getTripDetail(slug).catch(() => null),
+    getTripDetail(slug, locale).catch(() => null),
     getTranslations({ locale, namespace: 'TripBooking.metadata' }),
   ]);
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: TripBookingRouteProps): Promi
 export default async function LocalizedTripBookingPage({ params }: TripBookingRouteProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [trip, messages] = await Promise.all([getTripDetail(slug).catch(() => null), getMessages()]);
+  const [trip, messages] = await Promise.all([getTripDetail(slug, locale).catch(() => null), getMessages()]);
   if (!trip) notFound();
 
   const enquiryHref = `/${locale}/contact?type=trip&trip=${encodeURIComponent(trip.slug)}`;

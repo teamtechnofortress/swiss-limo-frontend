@@ -91,6 +91,7 @@ function LanguageFlag({ locale, className = '' }: { locale: (typeof routing.loca
 export type HeaderProps = {
   site: SiteSettings;
   copy: HeaderCopy;
+  enabledLanguages?: (typeof routing.locales)[number][];
   /** Shows a dark-to-transparent overlay. Defaults to true on hero pages. */
   transparentGradient?: boolean;
   /** Controls when a transparent header becomes fixed and fully opaque. */
@@ -107,6 +108,7 @@ export type HeaderProps = {
 export function Header({
   site,
   copy,
+  enabledLanguages = [...routing.locales],
   transparentGradient,
   forceSolid = false,
   solidHeaderClassName = 'bg-[#0d1b2a]',
@@ -127,6 +129,8 @@ export function Header({
   const isTransparent = hasTransparentGradient && !forceSolid && !hasPassedSolidTrigger;
   const isHeaderVisible = !hasTransparentGradient || isHeaderReady;
   const activeLanguage = LANGUAGES.find((language) => language.locale === locale) ?? LANGUAGES[0];
+  const availableLanguages = LANGUAGES.filter((language) => enabledLanguages.includes(language.locale));
+  const showLanguageMenu = availableLanguages.length > 1 || !enabledLanguages.includes(locale);
 
   useEffect(() => {
     if (!languageOpen) return;
@@ -273,7 +277,7 @@ export function Header({
         </nav>
 
         <div className="flex shrink-0 items-center gap-4 xl:gap-5">
-          <div ref={languageMenuRef} className="relative hidden shrink-0 md:block">
+          {showLanguageMenu && <div ref={languageMenuRef} className="relative hidden shrink-0 md:block">
             <button
               type="button"
               onClick={() => setLanguageOpen((current) => !current)}
@@ -288,7 +292,7 @@ export function Header({
 
             {languageOpen && (
               <div role="menu" aria-label={copy.languageLabel} className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-white/15 bg-[#10213a]/95 p-1.5 shadow-[0_18px_40px_rgba(5,14,30,0.42)] backdrop-blur-xl">
-                {LANGUAGES.map((language) => {
+                {availableLanguages.map((language) => {
                   const selected = language.locale === locale;
                   return (
                     <button
@@ -310,7 +314,7 @@ export function Header({
                 })}
               </div>
             )}
-          </div>
+          </div>}
 
             <Link 
             href={`/${locale}/book`}

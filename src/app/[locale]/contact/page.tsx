@@ -23,7 +23,7 @@ export default async function LocalizedContactPage({ params, searchParams }: Con
 
   const [messages, trip, vehicle, publicConfig] = await Promise.all([
     getMessages(),
-    tripSlug && tripSlug !== 'custom' ? getTripDetail(tripSlug).catch(() => null) : null,
+    tripSlug && tripSlug !== 'custom' ? getTripDetail(tripSlug, locale).catch(() => null) : null,
     vehicleSlug ? getVehicle(vehicleSlug).catch(() => null) : null,
     getPublicConfig().catch(() => fallbackPublicConfig()),
   ]);

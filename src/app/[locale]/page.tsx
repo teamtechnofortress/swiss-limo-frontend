@@ -38,7 +38,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const [messages, vehicles, featuredTrips, publicConfig] = await Promise.all([
     getMessages(),
     getVehicles().then((items) => items.slice(0, 3)),
-    getFeaturedTrips().catch(() => []),
+    getFeaturedTrips(locale).catch(() => []),
     getPublicConfig().catch(() => fallbackPublicConfig()),
   ]);
   const content = messages.Home as unknown as HomeContent;

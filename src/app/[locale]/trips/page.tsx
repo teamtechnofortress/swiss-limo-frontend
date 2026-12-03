@@ -27,7 +27,7 @@ export default async function LocalizedTripsPage({ params, searchParams }: Trips
 
   const [messages, trips] = await Promise.all([
     getMessages(),
-    getTrips({ page: pageFromSearchParam(requestedPage), perPage: 24 }).catch(() => null),
+    getTrips({ page: pageFromSearchParam(requestedPage), perPage: 24 }, locale).catch(() => null),
   ]);
   const content = messages.Trips as unknown as TripsContent;
 

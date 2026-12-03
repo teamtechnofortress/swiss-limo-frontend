@@ -557,14 +557,14 @@ export function TripCarousel({
                       </div>
                       <div className="flex gap-2.5">
                         <Link
-                          href={`/trips/${t.slug}`}
+                          href={`${listingHref}/${encodeURIComponent(t.slug)}`}
                           tabIndex={on ? 0 : -1}
                           className="inline-flex items-center rounded-full border border-white/50 bg-black/20 px-4 py-2.5 text-[12px] font-bold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                         >
                           {content.details}
                         </Link>
                         <Link
-                          href={`/trips/${t.slug}/book`}
+                          href={`${listingHref}/${encodeURIComponent(t.slug)}/book`}
                           tabIndex={on ? 0 : -1}
                           className="inline-flex items-center rounded-full bg-[#f1c75b] px-4 py-2.5 text-[12px] font-bold text-[#0d1b2a] shadow-sm transition hover:bg-[#e0b54a] hover:shadow-[0_4px_12px_rgba(241,199,91,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 active:scale-[.98]"
                         >

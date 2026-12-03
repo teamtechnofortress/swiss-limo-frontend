@@ -119,6 +119,11 @@ interface ApiTripPage {
 
 interface ApiTripDetail {
   data?: unknown;
+  meta?: {
+    requested_locale?: unknown;
+    locale?: unknown;
+    fallback_locale?: unknown;
+  };
 }
 
 interface ApiTripDetailData {
@@ -431,8 +436,8 @@ export function sanitizeTripHtml(html: string): string {
     });
 }
 
-function queryForTrips(filters: TripFilters): string {
-  const query = new URLSearchParams();
+function queryForTrips(filters: TripFilters, locale: string): string {
+  const query = new URLSearchParams({ locale });
 
   if (filters.featured) query.set('featured', 'true');
   if (filters.region?.trim()) query.set('region', filters.region.trim());
@@ -443,8 +448,8 @@ function queryForTrips(filters: TripFilters): string {
 }
 
 /** Retrieves only customer-visible, published trips from the public API. */
-export async function getTrips(filters: TripFilters = {}): Promise<TripPage> {
-  const response = await api<ApiTripPage>(`/public/trips?${queryForTrips(filters)}`, {
+export async function getTrips(filters: TripFilters, locale: string): Promise<TripPage> {
+  const response = await api<ApiTripPage>(`/public/trips?${queryForTrips(filters, locale)}`, {
     // Trips can be published or withdrawn at any time; always request the current public catalogue.
     cache: 'no-store',
   });
@@ -465,16 +470,18 @@ export async function getTrips(filters: TripFilters = {}): Promise<TripPage> {
 }
 
 /** Retrieves the CMS-managed trips selected for the homepage. */
-export async function getFeaturedTrips(): Promise<FeaturedTrip[]> {
-  const response = await api<{ data?: unknown }>('/public/trips/featured', { cache: 'no-store' });
+export async function getFeaturedTrips(locale: string): Promise<FeaturedTrip[]> {
+  const query = new URLSearchParams({ locale });
+  const response = await api<{ data?: unknown }>(`/public/trips/featured?${query.toString()}`, { cache: 'no-store' });
   return Array.isArray(response.data)
     ? response.data.map(featuredTripFromApi).filter((trip): trip is FeaturedTrip => trip !== null)
     : [];
 }
 
-/** Retrieves the published content for one trip's public page. */
-export async function getTripDetail(slug: string): Promise<TripDetail | null> {
-  const response = await api<ApiTripDetail>(`/public/trips/${encodeURIComponent(slug)}`, {
+/** Retrieves one published trip in the language selected by the customer. */
+export async function getTripDetail(slug: string, locale: string): Promise<TripDetail | null> {
+  const query = new URLSearchParams({ locale });
+  const response = await api<ApiTripDetail>(`/public/trips/${encodeURIComponent(slug)}?${query.toString()}`, {
     cache: 'no-store',
   });
 

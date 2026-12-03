@@ -12,7 +12,7 @@ type TripDetailRouteProps = { params: Promise<{ locale: string; slug: string }> 
 export async function generateMetadata({ params }: TripDetailRouteProps): Promise<Metadata> {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [trip, messages] = await Promise.all([getTripDetail(slug).catch(() => null), getMessages()]);
+  const [trip, messages] = await Promise.all([getTripDetail(slug, locale).catch(() => null), getMessages()]);
   const content = messages.TripDetail as unknown as TripDetailContent;
   return trip ? { title: trip.title, description: trip.summary } : { title: content.metadata.notFound };
 }
@@ -21,7 +21,7 @@ export default async function LocalizedTripDetailPage({ params }: TripDetailRout
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const [trip, messages, publicConfig] = await Promise.all([
-    getTripDetail(slug).catch(() => null),
+    getTripDetail(slug, locale).catch(() => null),
     getMessages(),
     getPublicConfig().catch(() => fallbackPublicConfig()),
   ]);

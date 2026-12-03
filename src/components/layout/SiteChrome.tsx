@@ -14,6 +14,7 @@ type SiteChromeProps = {
   children: React.ReactNode;
   copies: Record<Locale, LayoutCopy>;
   site: SiteSettings;
+  enabledLanguages: Locale[];
 };
 
 function localeFromPath(pathname: string): Locale {
@@ -22,7 +23,7 @@ function localeFromPath(pathname: string): Locale {
   ) ?? routing.defaultLocale;
 }
 
-export function SiteChrome({ children, copies, site }: SiteChromeProps) {
+export function SiteChrome({ children, copies, site, enabledLanguages }: SiteChromeProps) {
   const pathname = usePathname();
   const locale = localeFromPath(pathname);
   const copy = copies[locale];
@@ -33,7 +34,7 @@ export function SiteChrome({ children, copies, site }: SiteChromeProps) {
 
   return (
     <>
-      <Header key={`header-${locale}`} site={site} copy={copy.header} />
+      <Header key={`header-${locale}`} site={site} copy={copy.header} enabledLanguages={enabledLanguages} />
       <main className="flex-1">{children}</main>
       <Footer key={`footer-${locale}`} site={site} copy={copy.footer} locale={locale} />
     </>
